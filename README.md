@@ -52,6 +52,7 @@ docs/
 ├── building/
 │   ├── data-models.mdx       # Data and schemas
 │   ├── views.mdx             # UI and pages
+│   ├── widgets.mdx           # Widgets for the Apps grid
 │   ├── real-time.mdx         # Live updates
 │   └── collaboration.mdx     # Chat, files, comments
 │
