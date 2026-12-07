@@ -163,6 +163,8 @@ One turn: a server-side planner decides the change and the Build Agent applies i
 |---|---|---|
 | `message` | string | What you want changed, in your own words. Required unless `action` is `status`. |
 | `pageSlug` | string | The page you're talking about. Context for the turn, not a restriction — the change lands wherever it belongs. |
+| `surface` | enum | `assistant` when the message is about the app's Assistant (its instructions or scheduled tasks) rather than a page · `widget` when it's about one of the app's [widgets](/building/widgets) for the Apps grid |
+| `widgetId` | string | With `surface: "widget"`: the widget to change, or leave it out to make a new one. The builder's Widgets mode lists an app's widgets. |
 | `projectId` | string | Which app to act on. |
 | `chatId` | string | Continue a specific conversation, using a `chatId` from an earlier result. |
 | `newChat` | boolean | Start a separate conversation instead of continuing the current one. |

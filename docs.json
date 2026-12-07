@@ -26,6 +26,7 @@
             "pages": [
               "building/data-models",
               "building/views",
+              "building/widgets",
               "building/real-time",
               "building/collaboration",
               "skills/chartjs",

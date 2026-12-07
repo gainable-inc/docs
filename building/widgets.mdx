@@ -1,0 +1,85 @@
+---
+title: "Widgets: put your app's data on the Apps grid"
+sidebarTitle: "Widgets"
+description: "Make widgets for your app: small, live views of its records, such as key numbers, charts or a list of what's overdue, that people add to their Apps grid."
+---
+
+A widget is a small, live view of your app's records that people put on their [Apps grid](/use/apps-grid): a few key numbers, a chart, or a list of what needs attention. It answers "what needs me now?" without opening the app.
+
+<Frame>
+  <img src="/images/apps-grid-app-widgets.png" alt="The Apps grid with the Property Manager app tile, Feed and Files, next to two Property Manager widgets: Portfolio Snapshot with four key numbers, and Maintenance Overview with key numbers, a requests-by-status chart and a cost-by-category chart" />
+</Frame>
+
+Widgets show the app's own data and stay current: when a record changes, the widget redraws. Each person sees only the records they're allowed to see in the app, so one widget such as "My open tasks" shows everyone their own.
+
+Every new app starts with a few widgets, taken from its dashboards and its main records. Change them, remove them or add your own in the builder.
+
+## Make and change widgets
+
+1. In the builder, open the menu to the left of the page name in the preview header and select **Widgets**.
+
+   <Frame>
+     <img src="/images/builder-preview-mode-menu.png" alt="The Preview menu in the builder's preview header, with App checked and Widgets below it" />
+   </Frame>
+
+2. The preview turns into a canvas with the app's widgets. Describe a new widget in the chat, for example:
+
+   ```text
+   Show open maintenance requests, oldest first, with the property, category and status
+   ```
+
+   <Frame>
+     <img src="/images/builder-widgets-mode.png" alt="The builder in Widgets mode: the chat input reads Describe a new widget, and the canvas shows the Portfolio Snapshot and Maintenance Overview widgets" />
+   </Frame>
+
+3. Gaia makes the widget and says in a sentence what it shows. If something you asked for isn't in your data, it says so and shows the closest thing it can.
+
+   <Frame>
+     <img src="/images/builder-widget-chat.png" alt="The widget chat: a request for open maintenance requests, Gaia's reply explaining the widget shows the unit because requests link to a unit rather than a property, and the resulting Open Maintenance table on the canvas" />
+   </Frame>
+
+To change a widget, select it on the canvas and describe the change. The chat then reads **Change** followed by the widget's name. With a widget selected you can still ask for a new one.
+
+On the canvas:
+
+- **Drag** a widget by its header to move it, and drag its corner to resize it. The size you set is the size it has when someone adds it to their grid.
+- Select a widget, then **Rename** (the pencil) or **Remove** (the trash can).
+
+Select **App** in the same menu to go back to the app's pages.
+
+## What to ask for
+
+A widget can be a list, a set of cards, or key numbers and charts. Keep it small: it's read at a glance.
+
+```text
+"My open tasks, due soonest first"
+"Rent collected this month and outstanding rent, with a chart by property"
+"Deals closing this week, as cards with the owner and amount"
+"Overdue invoices, with the customer and how many days late"
+```
+
+Widgets come with icons and colors: key numbers get an icon and a color for what they mean, statuses show as colored badges, and late items are marked. Ask for something else whenever you want it:
+
+```text
+"Turn the overdue count red when it's above zero"
+"Show amounts in dollars without decimals"
+"Drop the icons"
+```
+
+<Tip>
+Say "my" to make a widget personal. "My open tasks" shows each person the tasks assigned to them, as long as the records say who they belong to, with a person or an email field.
+</Tip>
+
+## Offer them on the Apps grid
+
+Widgets reach the Apps grid when you **Publish** the app. Every widget change is saved as a commit, so it shows among the changes to publish and you can roll it back from **Commit history**.
+
+After that, anyone who can open the app can add its widgets to their grid from **Add** → **Widgets**. See [Your Apps grid](/use/apps-grid#add-apps-and-widgets). Remove a widget and publish, and it leaves everyone's grid.
+
+<Note>
+Built your app a while ago and its widgets don't show? Run [Update app](/reference/troubleshooting#update-app), then publish.
+</Note>
+
+## From your AI tool
+
+Through the [MCP connector](/mcp/overview), make and change widgets with the [`chat`](/mcp/tools#chat) tool and `surface: "widget"`. Pass a `widgetId` to change that widget, or leave it out to make a new one.
