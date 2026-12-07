@@ -22,7 +22,7 @@ Three groups of tools are **absent from the connection entirely** unless you tic
 
 | Scope | Checkbox at sign-in | Tools it adds |
 |---|---|---|
-| `mcp` | Always on | The ten below: lifecycle, build, chat, ship, app access |
+| `mcp` | Always on | The eleven below: lifecycle, build, chat, update, ship, app access |
 | `datasets` | *"Also let it work with your datasets"* | `dataset_list` · `dataset_schema` · `dataset_records` · `dataset_sync` · `dataset_delete` |
 | `users` | *"Also let it add and manage people on the account"* | `account_users` |
 | `code` | *"Also let it write code in your apps"* | `code_context` · `code_push` |
@@ -183,6 +183,17 @@ The `chatId` comes back in **every** result. A client that reconnects between ca
 <Warning>
 **Never re-send the same `chat` message.** The turn keeps running server-side whatever happens to the connection, so a second call isn't a retry: it runs the planner again and stacks a duplicate plan card someone has to clear by hand.
 </Warning>
+
+### `app_update`
+
+Brings an app built earlier up to date with the platform's fixes and improvements: the same as **Update app** in the builder. No model is involved, so the same app always gets the same changes, and nothing in its data changes.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` | enum | `check` (default) lists what an update would change and writes nothing · `update` applies it |
+| `projectId` | string | Which app to act on. |
+
+An update is a commit, so it can be rolled back, and it doesn't publish: call `publish` for the live app to get it. Reach for it when a Gainable error says the app was built before something was supported. For a bug in what the app does, use `chat`.
 
 ---
 
