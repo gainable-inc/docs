@@ -46,6 +46,7 @@ docs/
 ├── prompting/
 │   ├── overview.mdx          # Prompt strategy fundamentals
 │   ├── best-practices.mdx    # Writing effective prompts
+│   ├── refining.mdx          # Changing a built app
 │   ├── examples.mdx          # Real prompt examples
 │   └── common-patterns.mdx   # Templates for common apps
 │
