@@ -22,7 +22,7 @@ Three groups of tools are **absent from the connection entirely** unless you tic
 
 | Scope | Checkbox at sign-in | Tools it adds |
 |---|---|---|
-| `mcp` | Always on | Lifecycle, organizing, build, chat, update, ship and app access |
+| `mcp` | Always on | Lifecycle, organizing, build, chat, update, export, ship and app access |
 | `datasets` | *"Also let it work with your datasets"* | `dataset_list` · `dataset_schema` · `dataset_records` · `dataset_sync` · `dataset_delete` |
 | `users` | *"Also let it add and manage people on the account"* | `account_users` |
 | `code` | *"Also let it write code in your apps"* | `code_context` · `code_push` |
@@ -220,6 +220,16 @@ Spreadsheets are the exception — they go through `import`, never into `build` 
 **"Build an app from this" always means a new app** — even from the same spreadsheet you used an hour ago. Same data is not the same app, and silently attaching new data to an existing one is rarely what anyone wants. Only target an existing app when you name it: *"add this to the Summit tracker"*.
 </Warning>
 
+### `app_import`
+
+Creates a new app from an [app package](/building/app-packages). The package's brief becomes the app's description and its sheets are imported without questions. Then call `build` with `action:"start"` and the returned `projectId`.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `packageUrl` | string · **required** | A `downloadUrl` from `app_export`, or a template's package, `https://www.gainable.dev/templates/<slug>/package.gainable`. Other hosts are refused. |
+
+Every import makes a new app; it never changes an existing one.
+
 ---
 
 ## Changing a built app
@@ -265,6 +275,19 @@ Brings an app built earlier up to date with the platform's fixes and improvement
 | `projectId` | string | Which app to act on. |
 
 An update is a commit, so it can be rolled back, and it doesn't publish: call `publish` for the live app to get it. Reach for it when a Gainable error says the app was built before something was supported. For a bug in what the app does, use `chat`.
+
+### `app_export`
+
+Exports an app as an [app package](/building/app-packages): its data as sheets and a brief describing what it does. Read-only.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `projectId` | string | Which app to act on. |
+| `dataMode` | enum | `sample` · `all` · `none`. Required with `acceptDisclaimer`. |
+| `sampleCap` | integer | Rows per collection for `sample`. Default 200. |
+| `acceptDisclaimer` | boolean | `true` only once **you** have accepted the disclaimer from the first call. |
+
+It takes two calls. The first returns the row counts, any warnings and the data disclaimer, which your client should show you word for word along with the choice of data. The second, with your answer, builds the package and returns a `downloadUrl` that works for one hour. Your client should never accept the disclaimer for you.
 
 ---
 

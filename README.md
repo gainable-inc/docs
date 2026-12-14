@@ -51,6 +51,7 @@ docs/
 │
 ├── building/
 │   ├── your-apps.mdx         # The builder's start page: folders, tags, stars, clone
+│   ├── app-packages.mdx      # Export an app as a package and build from one
 │   ├── data-models.mdx       # Data and schemas
 │   ├── views.mdx             # UI and pages
 │   ├── widgets.mdx           # Widgets for the Apps grid
@@ -67,7 +68,7 @@ docs/
 │   ├── claude-code.mdx       # Setup in Claude Code
 │   ├── claude.mdx            # Setup in Claude on the web, desktop and mobile
 │   ├── codex.mdx             # Setup in OpenAI Codex
-│   ├── other-clients.mdx     # ChatGPT, Cursor, Gemini, Goose and others
+│   ├── other-clients.mdx     # ChatGPT, Cursor, Grok, Manus, Muse, Gemini, Goose and others
 │   ├── plugins.mdx           # The plugin for Claude Code and Codex
 │   ├── api-keys.mdx          # Account API keys for scripts, CI and headless clients
 │   └── tools.mdx             # Every tool and parameter
