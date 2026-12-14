@@ -1,0 +1,67 @@
+---
+title: "App packages: export an app and build it again"
+sidebarTitle: "App packages"
+description: "Export a Gainable app as a .gainable package with its data and a brief, then import it to build a fresh copy, in your account or someone else's."
+---
+
+An app package is a recipe for an app: its data, and a brief that describes what the app does. Import it and Gaia builds a fresh copy on the current platform. Use one to hand an app to another Gainable account, to keep a copy you can build again, or to start a new app from one you already have.
+
+A rebuild isn't identical to the original. Gaia designs it again from the brief and the data, so pages and layout can differ a little. To make an exact copy in the same account, [clone the app](/building/your-apps#clone-an-app) instead.
+
+## Export an app
+
+1. In the builder, open the **⋮** menu at the top of the chat panel and select **Export app**.
+2. Gaia looks at the app's data and says how many rows it holds, with any warnings. Choose the **Data** to include:
+   - **Sample**: the latest rows of each collection, 200 unless you change it, plus the rows they link to.
+   - **All rows**: everything the app holds.
+   - **No data**: the columns only. The rebuild makes its own sample data.
+3. Tick the box to confirm you're responsible for the data, then select **Export**.
+
+<Frame>
+  <img src="/images/export-app-dialog.png" alt="The Export app dialog for an app with 61 rows in 5 collections, with Data set to All rows, the Sample option with 200 rows per collection, No data, an unticked box confirming you are responsible for the app's data, and the Export button greyed out" />
+</Frame>
+
+The download starts on its own: a file named after the app, ending in `.gainable`. If it doesn't, the dialog has a link to it that works for one hour.
+
+For a large app, **Sample** is chosen for you, because packages build fastest under a few thousand rows. A package can be at most 50 MB, so **All rows** isn't offered for an app whose data would go over that.
+
+<Warning>
+A package holds your app's data exactly as it is, with nothing removed or anonymized. Treat the file like the data itself, wherever you share or publish it.
+</Warning>
+
+You need to be able to build an app to export it.
+
+## What's in a package
+
+- **The brief**: what the app does, in plain Markdown: the original request, the choices made while building it, the changes made since, its pages, the values it calculates and the Assistant's tasks. It becomes the new app's description.
+- **The data**: one sheet per collection. The lists on the Settings page come along too. Links between records are kept, and people the records are assigned to are written as their name or email.
+- **The fields**: every field of every collection, even ones that are empty in every row.
+
+A package leaves out attachments, comments, history, the Assistant's runs, the app's users and who has access. Calculated fields aren't in the data, because the rebuild calculates them again.
+
+## Build from a package
+
+On the builder's start page, select **Import app** next to **Add data**, and choose a `.gainable` file. You can also drop the file onto the start box. Then select **Build this**.
+
+The package shows in the start box with how many rows it holds, and Gaia fills in the prompt from its brief. You can edit the prompt or add a PDF or Markdown brief, and Gaia builds that in too. A package builds on its own, so you can't add other data, such as spreadsheets, to it.
+
+Every import makes a new app. It never changes an existing one.
+
+## Templates
+
+Each template in the [Gainable template gallery](https://www.gainable.dev/templates) is an app package with a page that shows the app Gaia builds from it. Select **Use this template** to build it in your own account. Gaia starts from the template's brief and data, and anything you add to the prompt is built in as well.
+
+## From your AI tool
+
+With the [Gaia MCP connector](/mcp/overview), ask your AI tool to export or import an app, for example *"Using Gaia, export Property Manager with a sample of its data"*. It shows you the data warning and waits for you to accept it before it exports. See [`app_export`](/mcp/tools#app_export) and [`app_import`](/mcp/tools#app_import).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Build from data" icon="table" href="/build-from-data">
+    Start a new app from your own spreadsheets.
+  </Card>
+  <Card title="Your apps" icon="folder" href="/building/your-apps">
+    Find, organize and clone the apps you build.
+  </Card>
+</CardGroup>

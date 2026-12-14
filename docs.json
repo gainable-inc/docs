@@ -19,7 +19,8 @@
               "introduction",
               "quickstart",
               "build-from-data",
-              "building/your-apps"
+              "building/your-apps",
+              "building/app-packages"
             ]
           },
           {

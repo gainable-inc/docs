@@ -51,6 +51,7 @@ docs/
 │
 ├── building/
 │   ├── your-apps.mdx         # The builder's start page: folders, tags, stars, clone
+│   ├── app-packages.mdx      # Export an app as a package and build from one
 │   ├── data-models.mdx       # Data and schemas
 │   ├── views.mdx             # UI and pages
 │   ├── widgets.mdx           # Widgets for the Apps grid
