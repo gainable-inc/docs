@@ -68,7 +68,7 @@ docs/
 │   ├── claude-code.mdx       # Setup in Claude Code
 │   ├── claude.mdx            # Setup in Claude on the web, desktop and mobile
 │   ├── codex.mdx             # Setup in OpenAI Codex
-│   ├── other-clients.mdx     # ChatGPT, Cursor, Gemini, Goose and others
+│   ├── other-clients.mdx     # ChatGPT, Cursor, Grok, Manus, Muse, Gemini, Goose and others
 │   ├── plugins.mdx           # The plugin for Claude Code and Codex
 │   ├── api-keys.mdx          # Account API keys for scripts, CI and headless clients
 │   └── tools.mdx             # Every tool and parameter

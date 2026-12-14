@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT, Cursor and other clients"
-description: "Connect any MCP client to Gaia: ChatGPT, Cursor, Gemini, Goose and more"
+description: "Connect any MCP client to Gaia: ChatGPT, Cursor, Grok, Manus, Muse, Gemini, Goose and more"
 ---
 
 Gaia isn't tied to one AI tool. Any client that supports remote MCP servers over streamable HTTP with OAuth can connect to the same endpoint and get the same tools as Claude Code or Codex:
@@ -41,6 +41,21 @@ https://build.gainable.dev/mcp
     ```
 
     Sign in to Gainable when Cursor prompts you.
+  </Accordion>
+  <Accordion title="Grok">
+    At [grok.com/connectors](https://grok.com/connectors), select **New Connector**, then **Custom**. Enter the URL above and sign in to Gainable when Grok asks you to.
+
+    On Grok Business and Enterprise, a team admin adds the connector first: in the xAI console, open the team, then **Grok Business** → **Connectors** → **+ Add Connector** → **Other**, and enter the URL above. Each member then connects their own Gainable account at grok.com/connectors.
+  </Accordion>
+  <Accordion title="Manus">
+    In Manus, open **Connectors**, select **Create**, then **Add MCP by URL**. Name it Gaia, enter the URL above, and select **Save**.
+
+    Manus connects with a key rather than a browser sign-in. Create an [account API key](/mcp/api-keys) and add it as a Bearer token in the connector's authentication settings.
+  </Accordion>
+  <Accordion title="Muse">
+    Muse, Meta's assistant, has no setting for adding an MCP server. Ask it in a chat instead, for example: *"Create a custom connector for the MCP server at https://build.gainable.dev/mcp. It uses an API key sent as a Bearer token in the Authorization header."*
+
+    Muse shows a connector card. Select **Connect**, paste an [account API key](/mcp/api-keys) in the form `Bearer gak_…`, and select **Add**. Never paste the key into the chat itself.
   </Accordion>
   <Accordion title="Gemini, Goose and others">
     Add a remote HTTP MCP server with the URL above, the same way you add any other. The connector sends its own operating instructions when the client connects, so no extra setup is needed.
