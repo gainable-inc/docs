@@ -50,6 +50,7 @@ docs/
 │   └── common-patterns.mdx   # Templates for common apps
 │
 ├── building/
+│   ├── your-apps.mdx         # The builder's start page: folders, tags, stars, clone
 │   ├── data-models.mdx       # Data and schemas
 │   ├── views.mdx             # UI and pages
 │   ├── widgets.mdx           # Widgets for the Apps grid
