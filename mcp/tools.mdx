@@ -6,7 +6,7 @@ description: "Every tool the Gaia MCP connector exposes and each of its paramete
 
 You don't call these yourself — your AI client does, based on what you ask it in plain language. This page is here for when you want to know exactly what happened, ask for something specific, or debug a client that picked the wrong tool.
 
-The connector exposes **10 tools** by default, and up to **18** depending on which [scopes](#scopes) you granted when you signed in.
+The connector always exposes the tools for building, changing, organizing and shipping apps, and adds more depending on which [scopes](#scopes) you granted when you signed in.
 
 ## Conventions
 
@@ -22,7 +22,7 @@ Three groups of tools are **absent from the connection entirely** unless you tic
 
 | Scope | Checkbox at sign-in | Tools it adds |
 |---|---|---|
-| `mcp` | Always on | The eleven below: lifecycle, build, chat, update, ship, app access |
+| `mcp` | Always on | Lifecycle, organizing, build, chat, update, ship and app access |
 | `datasets` | *"Also let it work with your datasets"* | `dataset_list` · `dataset_schema` · `dataset_records` · `dataset_sync` · `dataset_delete` |
 | `users` | *"Also let it add and manage people on the account"* | `account_users` |
 | `code` | *"Also let it write code in your apps"* | `code_context` · `code_push` |
@@ -82,6 +82,75 @@ Sets which app the following tools act on.
 | `app` | string · **required** | A `projectId` (`project-1784…`) or an app name. |
 
 An ambiguous name comes back as a list of matches rather than a guess.
+
+---
+
+## Organizing apps
+
+Folders, tags and stars on the [builder's start page](/building/your-apps). They belong to the person who signed in, never to the account, so these tools refuse an [account API key](/mcp/api-keys) that isn't tied to a person. None of them changes an app itself, except `folder_delete` with `withApps: true`.
+
+### `shelf_list`
+
+Lists your folders, with the full path of each and what it holds, your tags, and the apps you've filed, starred or tagged. No parameters. Your client should call it before creating a folder or tag, so it reuses one rather than making a near-duplicate, and to get the IDs the tools below take.
+
+### `folder_create`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `name` | string · **required** | At most 100 characters. |
+| `parentId` | string | A folder (`fld_…`) to nest it inside. Omit for the top level. |
+
+Creating a folder puts nothing in it. Use `folder_update` to fill it.
+
+### `folder_update`
+
+Renames, moves, stars or tags a folder, and moves apps and folders in and out of it.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `folderId` | string · **required** | The folder to change. |
+| `name` | string | A new name. |
+| `parentId` | string \| null | Nest it inside another folder, or `null` for the top level. A folder can't go inside itself. |
+| `favorite` | boolean | Star it. |
+| `tags` | string[] | Replace its tags with these (`tag_…`). At most five. |
+| `linkAppNames` · `linkFolderIds` | string[] | Apps and folders to move into it. |
+| `unlinkAppNames` · `unlinkFolderIds` | string[] | Apps and folders to take out of it, from any depth. They land at the level the folder sits at, and nothing is deleted. |
+
+### `app_organize`
+
+Files one app: its folder, its star and its tags.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `appName` | string · **required** | From `apps_list`. |
+| `folderId` | string \| null | Move it into this folder, or `null` to take it out of any folder. |
+| `favorite` | boolean | Star it. |
+| `tags` | string[] | The full set of tags it should have (`tag_…`), not just additions. At most five. |
+
+The built-in **Published** and **Unpublished** tags follow whether the app is published, so no tool sets them.
+
+### `tag_manage`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `action` | enum · **required** | `create` · `rename` · `delete` |
+| `name` | string | Required for `create` and `rename`. At most 15 characters. |
+| `tagId` | string | Required for `rename` and `delete`. |
+| `color` | string | A hex value such as `#2563eb`, or a theme colour: `primary`, `secondary`, `accent`, `info`, `success`, `warning`, `error`, `neutral`. `""` clears it. |
+
+Deleting a tag takes it off everything that has it. The apps are untouched.
+
+### `folder_delete`
+
+| Parameter | Type | Description |
+|---|---|---|
+| `folderId` | string · **required** | The folder to delete. |
+| `withApps` | boolean · **required** | `false` deletes only the folder and moves everything in it up a level. `true` deletes the folder, every folder inside it and every app in any of them. |
+| `confirm` | string | Required when `withApps` is `true` and the folder holds apps: the folder's exact name. |
+
+<Warning>
+`withApps: true` permanently deletes each app's files, data, chat history and published site. Your client should list the apps and get your agreement before it calls. Apps someone else created are skipped and named in the result.
+</Warning>
 
 ---
 
